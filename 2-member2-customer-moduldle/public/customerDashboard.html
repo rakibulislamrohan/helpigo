@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Dashboard – HelpiGo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="customerDashboard.css">
+<script src="/socket.io/socket.io.js" defer></script>
+<script src="api-client.js" defer></script>
+<script src="customerDashboard.js" defer></script>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- ================= Sidebar ================= -->
+  <aside class="sidebar" id="sidebar">
+    <a href="/" class="logo"><span class="logo-mark">H</span>HelpiGo</a>
+
+    <nav class="nav">
+      <a class="nav-item active" href="customerDashboard.html"><span class="ico" data-icon="dashboard"></span><span>Dashboard</span></a>
+      <a class="nav-item" href="book-task.html?service=custom"><span class="ico" data-icon="plus"></span><span>Post a Custom Task</span></a>
+      <a class="nav-item" href="#taskCard"><span class="ico" data-icon="bolt"></span><span>Active Task</span><span class="nav-badge" id="taskBadge" hidden>1</span></a>
+      <a class="nav-item" href="#ordersCard"><span class="ico" data-icon="clock"></span><span>Order History</span></a>
+      <a class="nav-item" href="#addressCard"><span class="ico" data-icon="wallet"></span><span>Payment &amp; Addresses</span></a>
+    </nav>
+
+    <div class="help-card">
+      <strong>Need help?</strong>
+      <p>Support can help with tasks, payments and refunds.</p>
+      <a href="tel:+8809600000000">Call support</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- ================= Content ================= -->
+  <div class="content">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" data-icon="menu"></button>
+
+      <div class="greet">
+        <h1 id="greeting">Good morning</h1>
+        <p id="subGreeting"></p>
+      </div>
+
+      <div class="top-actions">
+        <span class="live-dot" title="Live updates">Live</span>
+        <a class="btn btn-primary" href="book-task.html?service=custom">+ New task</a>
+
+        <div class="menu-wrap">
+          <button class="icon-btn round" id="bellBtn" aria-label="Notifications">
+            <span data-icon="bell"></span><span class="dot" id="bellDot" hidden></span>
+          </button>
+          <div class="dropdown notif" id="bellMenu" hidden>
+            <h4>Notifications</h4>
+            <div id="notifList"></div>
+          </div>
+        </div>
+
+        <div class="menu-wrap">
+          <button class="avatar" id="avatarBtn" aria-label="Account menu"></button>
+          <div class="dropdown account" id="avatarMenu" hidden>
+            <button type="button" id="logoutBtn"><span data-icon="logout"></span>Log out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash">
+
+      <!-- Quick book -->
+      <section class="card quick">
+        <div class="card-head">
+          <h2>What do you need today?</h2>
+        </div>
+        <a href="book-task.html?service=custom" class="custom-cta">
+          <span class="custom-cta-ico" data-icon="plus"></span>
+          <span class="custom-cta-text"><b>Post a custom task</b><span>Anything you need done – describe it in your own words and a verified helper picks it up.</span></span>
+          <span class="custom-cta-go">Start →</span>
+        </a>
+        <div class="quick-grid">
+          <a href="book-task.html?service=grocery" class="tile"><span class="tile-ico" data-icon="grocery"></span>Grocery</a>
+          <a href="book-task.html?service=medicine" class="tile"><span class="tile-ico" data-icon="medicine"></span>Medicine</a>
+          <a href="book-task.html?service=shopping" class="tile"><span class="tile-ico" data-icon="shopping"></span>Shopping</a>
+          <a href="book-task.html?service=parcel" class="tile"><span class="tile-ico" data-icon="parcel"></span>Parcel</a>
+          <a href="book-task.html?service=errands" class="tile"><span class="tile-ico" data-icon="errands"></span>Errands</a>
+          <a href="book-task.html?service=emergency" class="tile danger"><span class="tile-ico" data-icon="bolt"></span>Emergency</a>
+        </div>
+      </section>
+
+      <!-- Active task + approval -->
+      <div class="grid-2">
+        <section class="card" id="taskCard"></section>
+        <section class="card" id="approvalCard"></section>
+      </div>
+
+      <!-- Orders + addresses -->
+      <div class="grid-2">
+        <section class="card" id="ordersCard"></section>
+        <section class="card" id="addressCard"></section>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- Cancel modal -->
+<div class="modal" id="cancelModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cancelTitle">
+    <h3 id="cancelTitle">Cancel this task?</h3>
+    <p>Your helper will be notified. A cancellation fee may apply if the helper has already started.</p>
+    <div class="btn-row">
+      <button class="btn btn-outline" data-action="close-modal">Keep task</button>
+      <button class="btn btn-danger" data-action="confirm-cancel">Yes, cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rate modal -->
+<div class="modal" id="rateModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="rateTitle">
+    <h3 id="rateTitle">Rate your helper</h3>
+    <p>How was your experience?</p>
+    <div class="stars-pick" id="starsPick">
+      <button type="button" data-star="1" aria-label="1 star">★</button>
+      <button type="button" data-star="2" aria-label="2 stars">★</button>
+      <button type="button" data-star="3" aria-label="3 stars">★</button>
+      <button type="button" data-star="4" aria-label="4 stars">★</button>
+      <button type="button" data-star="5" aria-label="5 stars">★</button>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline" data-action="close-modal">Not now</button>
+      <button class="btn btn-primary" data-action="submit-rating" id="submitRating" disabled>Submit</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+</body>
+</html>
