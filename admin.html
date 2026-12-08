@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Admin Console – HelpiGo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="customerDashboard.css">
+<link rel="stylesheet" href="admin.css">
+<script src="/socket.io/socket.io.js" defer></script>
+<script src="api-client.js" defer></script>
+<script src="admin.js" defer></script>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- ================= Sidebar ================= -->
+  <aside class="sidebar" id="sidebar">
+    <a href="/" class="logo"><span class="logo-mark">H</span>HelpiGo</a>
+    <span class="admin-tag">Admin console</span>
+
+    <nav class="nav" id="nav">
+      <a class="nav-item" href="#overview" data-view="overview"><span class="ico" data-icon="dashboard"></span><span>Overview</span></a>
+      <a class="nav-item" href="#helpers"  data-view="helpers"><span class="ico" data-icon="shield"></span><span>Helper verification</span><span class="nav-badge" id="pendingBadge" hidden></span></a>
+      <a class="nav-item" href="#tasks"    data-view="tasks"><span class="ico" data-icon="errands"></span><span>Task monitor</span></a>
+      <a class="nav-item" href="#users"    data-view="users"><span class="ico" data-icon="user"></span><span>Users</span></a>
+    </nav>
+
+    <div class="help-card">
+      <strong>Signed in as admin</strong>
+      <p id="adminName"></p>
+      <button type="button" class="link-btn" id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="content">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" data-icon="menu"></button>
+      <div class="greet">
+        <h1 id="viewTitle">Overview</h1>
+        <p id="viewSub">Platform health at a glance.</p>
+      </div>
+      <div class="top-actions">
+        <span class="live-dot" title="Live updates">Live</span>
+      </div>
+    </header>
+
+    <main class="dash">
+
+      <!-- ===== Overview ===== -->
+      <section class="view" id="view-overview">
+        <div class="kpis" id="kpis"><p class="loading">Loading…</p></div>
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-head"><h2>Tasks by status</h2></div>
+            <div id="statusBars"></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2>Live activity</h2><a class="link-btn" href="#tasks">Open task monitor →</a></div>
+            <div id="recentTasks"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ===== Helper verification ===== -->
+      <section class="view" id="view-helpers" hidden>
+        <div class="tabs" data-filter="helpers">
+          <button class="tab active" data-value="pending">Pending</button>
+          <button class="tab" data-value="verified">Verified</button>
+          <button class="tab" data-value="all">All</button>
+        </div>
+        <div id="helperList" class="helper-grid"></div>
+      </section>
+
+      <!-- ===== Task monitor ===== -->
+      <section class="view" id="view-tasks" hidden>
+        <div class="tabs" data-filter="tasks">
+          <button class="tab active" data-value="active">Active</button>
+          <button class="tab" data-value="completed">Completed</button>
+          <button class="tab" data-value="cancelled">Cancelled</button>
+          <button class="tab" data-value="all">All</button>
+        </div>
+        <section class="card table-card"><div id="taskTable"></div></section>
+      </section>
+
+      <!-- ===== Users ===== -->
+      <section class="view" id="view-users" hidden>
+        <div class="tabs" data-filter="users">
+          <button class="tab active" data-value="">All</button>
+          <button class="tab" data-value="customer">Customers</button>
+          <button class="tab" data-value="helper">Helpers</button>
+        </div>
+        <section class="card table-card"><div id="userTable"></div></section>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Confirm modal -->
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+    <h3 id="cfTitle">Are you sure?</h3>
+    <p id="cfText"></p>
+    <div class="btn-row">
+      <button class="btn btn-outline" data-action="close-modal">Back</button>
+      <button class="btn btn-primary" id="cfOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Image viewer -->
+<div class="modal" id="imageModal" hidden>
+  <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="imgTitle">
+    <h3 id="imgTitle">Document</h3>
+    <img id="imgView" alt="">
+    <div class="btn-row"><button class="btn btn-outline" data-action="close-modal">Close</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
