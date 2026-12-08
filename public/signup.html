@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Create your account – HelpiGo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="signup.css">
+<script src="api-client.js" defer></script>
+<script src="signup.js" defer></script>
+
+</head>
+
+<body>
+<div class="page">
+
+  <!-- ================= Brand panel (left) ================= -->
+  <aside class="brand">
+    <a href="/" class="logo"><span class="logo-mark">H</span>HelpiGo</a>
+
+    <!-- Customer -->
+    <div class="brand-content" data-role-panel="customer">
+      <h1 data-bn="ঢাকার যেকোনো কাজে <span>পান সাহায্য।</span>">Get help with <span>anything in Dhaka.</span></h1>
+      <p class="brand-sub" data-bn="এক মিনিটে বিনামূল্যে অ্যাকাউন্ট খুলুন।">Create a free account in a minute.</p>
+      <ul class="dot-list">
+        <li data-bn="কয়েক মিনিটেই কাজ পোস্ট করুন">Post a task in minutes</li>
+        <li data-bn="আপনার কাছের যাচাইকৃত হেল্পার">Verified helpers near you</li>
+        <li data-bn="ক্যাশ, বিকাশ বা নগদে পেমেন্ট করুন">Pay with cash, bKash or Nagad</li>
+      </ul>
+    </div>
+
+    <!-- Helper -->
+    <div class="brand-content" data-role-panel="helper" hidden>
+      <h1 data-bn="আয় করুন <span>প্রতিবেশীদের সাহায্য করে।</span>">Earn money <span>helping your neighbours.</span></h1>
+      <p class="brand-sub" data-bn="হেল্পার প্রোফাইল তৈরি করে যাচাই হোন।">Create your helper profile and get verified.</p>
+      <ol class="step-list">
+        <li data-bn="অ্যাকাউন্ট খুলুন">Create your account</li>
+        <li data-bn="আপনার আইডি যাচাই করুন">Verify your ID</li>
+        <li data-bn="আয় শুরু করুন">Start earning</li>
+      </ol>
+    </div>
+  </aside>
+
+  <!-- ================= Main (right) ================= -->
+  <main class="main">
+    <div class="shell">
+
+      <div class="topbar">
+        <a href="/" class="back-link" data-bn="← হোমে ফিরুন">← Back to home</a>
+        <button type="button" class="lang" id="langBtn">বাংলা</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title" data-bn="অ্যাকাউন্ট তৈরি করুন">Create your account</h2>
+        <p class="card-sub" data-bn="HelpiGo কীভাবে ব্যবহার করবেন বেছে নিন।">Choose how you use HelpiGo.</p>
+
+        <!-- Role tabs -->
+        <div class="role-tabs" role="tablist">
+          <button type="button" class="role-tab active" role="tab" aria-selected="true" data-role="customer" data-bn="আমি কাস্টমার">I’m a Customer</button>
+          <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="helper" data-bn="আমি হেল্পার">I’m a Helper</button>
+        </div>
+
+        <!-- ============ Customer form ============ -->
+        <form id="customerForm" class="reg-form" data-role-panel="customer" novalidate>
+          <div class="field">
+            <label for="c-name" data-bn="পুরো নাম">Full name</label>
+            <input id="c-name" name="name" type="text" placeholder="Your full name" data-bn-ph="আপনার পুরো নাম" data-rule="required" autocomplete="name">
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="field">
+            <label for="c-phone" data-bn="ফোন নম্বর">Phone number</label>
+            <input id="c-phone" name="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" data-rule="phone" autocomplete="tel">
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="field">
+            <label for="c-email" data-bn="ইমেইল (ঐচ্ছিক)">Email (optional)</label>
+            <input id="c-email" name="email" type="email" placeholder="name@email.com" data-rule="email" autocomplete="email">
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="field">
+            <label for="c-area" data-bn="ঢাকায় আপনার এলাকা">Your area in Dhaka</label>
+            <div class="select-wrap">
+              <select id="c-area" name="area" data-rule="required">
+                <option value="" selected disabled data-bn="এলাকা বেছে নিন">Select your area</option>
+                <option>Dhanmondi</option><option>Gulshan</option><option>Banani</option>
+                <option>Uttara</option><option>Mirpur</option><option>Mohammadpur</option>
+                <option>Motijheel</option><option>Bashundhara R/A</option><option>Badda</option>
+                <option>Rampura</option><option>Khilgaon</option><option>Old Dhaka</option>
+                <option>Tejgaon</option><option>Farmgate</option><option>Wari</option>
+              </select>
+            </div>
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="field">
+            <label for="c-password" data-bn="পাসওয়ার্ড">Password</label>
+            <div class="password-wrap">
+              <input id="c-password" name="password" type="password" placeholder="••••••••" data-rule="password" autocomplete="new-password">
+              <button type="button" class="toggle-pass">Show</button>
+            </div>
+            <p class="hint" data-bn="কমপক্ষে ৮ অক্ষর">At least 8 characters</p>
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="field terms">
+            <label class="check">
+              <input type="checkbox" data-rule="terms">
+              <span class="box"></span>
+              <span class="check-text" data-bn="আমি <a href='#'>শর্তাবলী</a> ও <a href='#'>প্রাইভেসি পলিসি</a>-তে সম্মত">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></span>
+            </label>
+            <p class="error-msg"></p>
+          </div>
+
+          <button type="submit" class="btn-submit" data-bn="কাস্টমার অ্যাকাউন্ট খুলুন">Create customer account</button>
+          <p class="form-error" role="alert" hidden></p>
+          <p class="form-success" hidden></p>
+
+          <p class="login-line" data-bn="আগেই অ্যাকাউন্ট আছে? <a href='login.html'>লগ ইন</a>">Already have an account? <a href="login.html">Log in</a></p>
+
+          <div class="note"><span class="note-dot"></span>
+            <span data-bn="কোনো কাজ নিশ্চিত করার আগে আপনি পুরো খরচ দেখতে পাবেন।">You see the full cost before you confirm any task.</span>
+          </div>
+        </form>
+
+        <!-- ============ Helper form ============ -->
+        <form id="helperForm" class="reg-form" data-role-panel="helper" novalidate hidden>
+          <div class="field">
+            <label for="h-name" data-bn="পুরো নাম">Full name</label>
+            <input id="h-name" name="name" type="text" placeholder="Your full name" data-bn-ph="আপনার পুরো নাম" data-rule="required" autocomplete="name">
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="field">
+            <label for="h-phone" data-bn="ফোন নম্বর">Phone number</label>
+            <input id="h-phone" name="phone" type="tel" inputmode="numeric" placeholder="01XXXXXXXXX" data-rule="phone" autocomplete="tel">
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="field">
+            <label for="h-area" data-bn="আপনি যে এলাকায় সেবা দেন">Main area you serve</label>
+            <div class="select-wrap">
+              <select id="h-area" name="area" data-rule="required">
+                <option value="" selected disabled data-bn="এলাকা বেছে নিন">Select your area</option>
+                <option>Dhanmondi</option><option>Gulshan</option><option>Banani</option>
+                <option>Uttara</option><option>Mirpur</option><option>Mohammadpur</option>
+                <option>Motijheel</option><option>Bashundhara R/A</option><option>Badda</option>
+                <option>Rampura</option><option>Khilgaon</option><option>Old Dhaka</option>
+                <option>Tejgaon</option><option>Farmgate</option><option>Wari</option>
+              </select>
+            </div>
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="field" data-group="travel">
+            <span class="label" data-bn="আপনি কীভাবে যাতায়াত করেন?">How do you travel?</span>
+            <div class="chips">
+              <label class="chip"><input type="checkbox" name="travel" value="walking"><span data-bn="হেঁটে">Walking</span></label>
+              <label class="chip"><input type="checkbox" name="travel" value="rickshaw" checked><span data-bn="রিকশা">Rickshaw</span></label>
+              <label class="chip"><input type="checkbox" name="travel" value="cng"><span data-bn="সিএনজি">CNG</span></label>
+              <label class="chip"><input type="checkbox" name="travel" value="motorcycle" checked><span data-bn="মোটরসাইকেল">Motorcycle</span></label>
+            </div>
+            <p class="error-msg"></p>
+          </div>
+
+          <hr class="divider">
+
+          <h3 class="section-title" data-bn="পরিচয় যাচাই">Identity verification</h3>
+          <p class="section-sub" data-bn="কাজ নেওয়ার আগে এটি প্রয়োজন। আপনার নথি গোপন থাকবে।">Required before you can accept tasks. Your documents stay private.</p>
+
+          <div class="field">
+            <label for="h-nid" data-bn="এনআইডি নম্বর">NID number</label>
+            <input id="h-nid" name="nid" type="text" inputmode="numeric" placeholder="10 or 17 digit NID number" data-bn-ph="১০ বা ১৭ সংখ্যার এনআইডি নম্বর" data-rule="nid">
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="upload-grid">
+            <div class="field">
+              <span class="label" data-bn="এনআইডি-র সামনের পাশ">NID front</span>
+              <label class="upload upload--lg">
+                <input type="file" name="nid_front" accept="image/jpeg,image/png,image/webp" data-rule="file" hidden>
+                <span class="plus"><svg viewBox="0 0 12 12"><path d="M1 6h10M6 1v10"/></svg></span>
+                <span class="upload-text" data-bn="ছবি আপলোড করুন">Upload photo</span>
+                <span class="file-name"></span>
+              </label>
+              <p class="error-msg"></p>
+            </div>
+            <div class="field">
+              <span class="label" data-bn="এনআইডি-র পেছনের পাশ">NID back</span>
+              <label class="upload upload--lg">
+                <input type="file" name="nid_back" accept="image/jpeg,image/png,image/webp" data-rule="file" hidden>
+                <span class="plus"><svg viewBox="0 0 12 12"><path d="M1 6h10M6 1v10"/></svg></span>
+                <span class="upload-text" data-bn="ছবি আপলোড করুন">Upload photo</span>
+                <span class="file-name"></span>
+              </label>
+              <p class="error-msg"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-bn="প্রোফাইল ছবি">Profile photo</span>
+            <label class="upload upload--wide">
+              <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" data-rule="file" hidden>
+              <span class="plus"><svg viewBox="0 0 12 12"><path d="M1 6h10M6 1v10"/></svg></span>
+              <span class="upload-text" data-bn="আপনার মুখের একটি স্পষ্ট ছবি দিন">Upload a clear photo of your face</span>
+              <span class="file-name"></span>
+            </label>
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="field">
+            <label for="h-password" data-bn="পাসওয়ার্ড">Password</label>
+            <div class="password-wrap">
+              <input id="h-password" name="password" type="password" placeholder="••••••••" data-rule="password" autocomplete="new-password">
+              <button type="button" class="toggle-pass">Show</button>
+            </div>
+            <p class="hint" data-bn="কমপক্ষে ৮ অক্ষর">At least 8 characters</p>
+            <p class="error-msg"></p>
+          </div>
+
+          <div class="field terms">
+            <label class="check">
+              <input type="checkbox" data-rule="terms">
+              <span class="box"></span>
+              <span class="check-text" data-bn="আমি <a href='#'>শর্তাবলী</a> ও <a href='#'>প্রাইভেসি পলিসি</a>-তে সম্মত">I agree to the <a href="#">Terms</a> and <a href="#">Privacy Policy</a></span>
+            </label>
+            <p class="error-msg"></p>
+          </div>
+
+          <button type="submit" class="btn-submit" data-bn="হেল্পার অ্যাকাউন্ট খুলুন">Create helper account</button>
+          <p class="form-error" role="alert" hidden></p>
+          <p class="form-success" hidden></p>
+
+          <p class="login-line" data-bn="আগেই অ্যাকাউন্ট আছে? <a href='login.html'>লগ ইন</a>">Already have an account? <a href="login.html">Log in</a></p>
+
+          <div class="note"><span class="note-dot"></span>
+            <span data-bn="কাজ নেওয়ার আগে আমাদের টিম আপনার আইডি রিভিউ করবে।">Our team reviews your ID before you can accept tasks.</span>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
